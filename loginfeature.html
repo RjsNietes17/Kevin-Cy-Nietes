@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Sample Login Feature</title>
+		<style>
+			:root{--bg:#f4f7fb;--card:#fff;--accent:#3b82f6;--muted:#6b7280}
+			html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#111}
+			.wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+			.card{width:100%;max-width:420px;background:var(--card);border-radius:12px;box-shadow:0 6px 24px rgba(13,38,76,.08);padding:28px}
+			h1{margin:0 0 8px;font-size:20px}
+			p.lead{margin:0 0 18px;color:var(--muted);font-size:14px}
+			.field{display:flex;flex-direction:column;margin-bottom:12px}
+			label{font-size:13px;margin-bottom:6px;color:var(--muted)}
+			input[type="email"],input[type="password"]{padding:10px 12px;border:1px solid #e6e9ee;border-radius:8px;font-size:14px}
+			.actions{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+			.btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+			.btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(59,130,246,.14)}
+			.row{display:flex;gap:8px;align-items:center}
+			.muted{color:var(--muted);font-size:13px}
+			.error{color:#b91c1c;font-size:13px;margin-top:6px}
+			.show-pass{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:13px}
+			.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+			@media (max-width:420px){.card{padding:20px}}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<main class="card" role="main" aria-labelledby="login-heading">
+				<h1 id="login-heading">Sign in to Your Account</h1>
+				<p class="lead">A small sample login form with client-side validation.</p>
+
+				<form id="loginForm" novalidate>
+					<div class="field">
+						<label for="email">Email</label>
+						<input id="email" name="email" type="email" inputmode="email" autocomplete="username" required placeholder="you@example.com" />
+						<div id="emailError" class="error" aria-live="polite"></div>
+					</div>
+
+					<div class="field">
+						<label for="password">Password</label>
+						<div style="display:flex;align-items:center;gap:8px;">
+							<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" style="flex:1;" />
+							<button type="button" id="togglePass" class="show-pass" aria-pressed="false" aria-label="Show password">Show</button>
+						</div>
+						<div id="passError" class="error" aria-live="polite"></div>
+					</div>
+
+					<div class="actions">
+						<div class="row">
+							<input id="remember" type="checkbox" name="remember" />
+							<label for="remember" class="muted">Remember me</label>
+						</div>
+						<button class="btn" type="submit">Sign In</button>
+					</div>
+				</form>
+
+				<div class="footer">Don't have an account? <button class="btn secondary" style="padding:6px 10px;">Create one</button></div>
+			</main>
+		</div>
+
+		<script>
+			(function(){
+				const form = document.getElementById('loginForm');
+				const email = document.getElementById('email');
+				const password = document.getElementById('password');
+				const emailError = document.getElementById('emailError');
+				const passError = document.getElementById('passError');
+				const toggle = document.getElementById('togglePass');
+
+				toggle.addEventListener('click', () => {
+					const showing = password.type === 'text';
+					password.type = showing ? 'password' : 'text';
+					toggle.textContent = showing ? 'Show' : 'Hide';
+					toggle.setAttribute('aria-pressed', String(!showing));
+				});
+
+				function validateEmail(value){
+					return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+				}
+
+				form.addEventListener('submit', (e) => {
+					e.preventDefault();
+					emailError.textContent = '';
+					passError.textContent = '';
+
+					let ok = true;
+					if(!validateEmail(email.value.trim())){ emailError.textContent = 'Enter a valid email address.'; ok = false; }
+					if(password.value.length < 6){ passError.textContent = 'Password must be at least 6 characters.'; ok = false; }
+
+					if(!ok) return;
+
+					// Demo behavior: show a success message and reset password field
+					alert('Demo sign-in successful for ' + email.value);
+					password.value = '';
+				});
+			})();
+		</script>
+	</body>
+</html>
